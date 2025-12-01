@@ -8,7 +8,19 @@
   
   <title>Frontend Mentor | IP Address Tracker</title>
 
-  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+     integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+     crossorigin=""/>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="./css/style.css">
+
   <style>
     .attribution { font-size: 11px; text-align: center; }
     .attribution a { color: hsl(228, 45%, 44%); }
@@ -16,19 +28,50 @@
 </head>
 <body>
 
-  IP Address Tracker
+  <header class="header">
+      <h1 class="title">IP Address Tracker</h1>
 
-  Search for any IP address or domain
+      <div class="search-container">
+          <form id="search-form">
+              <input type="text" id="ip-input" placeholder="Search for any IP address or domain" aria-label="Search for any IP address or domain">
+              <button type="submit" id="search-btn" aria-label="Search">
+                  <img src="./images/icon-arrow.svg" alt="Arrow Icon">
+              </button>
+          </form>
+      </div>
 
-  IP Address
-  Location
-  Timezone
-    UTC <!-- add offset value dynamically using the API -->
-  ISP
+      <div class="info-card">
+          <div class="info-item">
+              <span class="info-label">IP Address</span>
+              <span class="info-value" id="ip-val">--</span>
+          </div>
+          <div class="divider"></div>
+          <div class="info-item">
+              <span class="info-label">Location</span>
+              <span class="info-value" id="location-val">--</span>
+          </div>
+          <div class="divider"></div>
+          <div class="info-item">
+              <span class="info-label">Timezone</span>
+              <span class="info-value" id="timezone-val">--</span>
+          </div>
+          <div class="divider"></div>
+          <div class="info-item">
+              <span class="info-label">ISP</span>
+              <span class="info-value" id="isp-val">--</span>
+          </div>
+      </div>
+  </header>
+
+  <main id="map">
+  </main>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+     crossorigin=""></script>
   
-  <div class="attribution">
-    Challenge by <a href="https://www.frontendmentor.io?ref=challenge" target="_blank">Frontend Mentor</a>. 
-    Coded by <a href="#">Your Name Here</a>.
-  </div>
+  <!-- Custom JS -->
+  <script src="./js/app.js"></script>
 </body>
 </html>

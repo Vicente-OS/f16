@@ -1,0 +1,183 @@
+:root {
+    --very-dark-gray: hsl(0, 0%, 17%);
+    --dark-gray: hsl(0, 0%, 59%);
+    --white: #ffffff;
+    --font-size-input: 18px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Rubik', sans-serif;
+    font-size: 18px;
+    color: var(--very-dark-gray);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Header & Background */
+.header {
+    background-image: url('../images/pattern-bg-mobile.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 300px; /* Adjust based on design, approximately 300px for mobile */
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 1000; /* Ensure it stays above map if needed */
+}
+
+@media (min-width: 1440px) {
+    .header {
+        background-image: url('../images/pattern-bg-desktop.png');
+        height: 280px;
+    }
+}
+
+.title {
+    color: var(--white);
+    font-weight: 500;
+    font-size: 26px;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+/* Search Input */
+.search-container {
+    width: 100%;
+    max-width: 555px;
+    margin-bottom: 24px;
+}
+
+#search-form {
+    display: flex;
+    width: 100%;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 50px 50px -25px rgba(0, 0, 0, 0.0983665);
+}
+
+#ip-input {
+    flex-grow: 1;
+    border: none;
+    padding: 18px 24px;
+    font-size: var(--font-size-input);
+    cursor: pointer;
+    font-family: 'Rubik', sans-serif;
+}
+
+#ip-input:focus {
+    outline: none;
+}
+
+#search-btn {
+    background-color: black;
+    border: none;
+    padding: 0 24px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#search-btn:hover {
+    background-color: var(--very-dark-gray);
+}
+
+/* Info Card */
+.info-card {
+    background-color: var(--white);
+    border-radius: 15px;
+    padding: 24px;
+    width: 100%;
+    max-width: 327px; /* Mobile width */
+    text-align: center;
+    position: absolute;
+    top: 167px; /* Position it overlapping the map */
+    z-index: 1001;
+    box-shadow: 0 50px 50px -25px rgba(0, 0, 0, 0.0983665);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.info-label {
+    color: var(--dark-gray);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.75px;
+}
+
+.info-value {
+    color: var(--very-dark-gray);
+    font-size: 20px;
+    font-weight: 500;
+    word-break: break-word; /* Ensure long IPs/Domains don't break layout */
+}
+
+.divider {
+    display: none;
+}
+
+/* Desktop Styles */
+@media (min-width: 1024px) {
+    .info-card {
+        max-width: 1110px;
+        top: 200px;
+        flex-direction: row;
+        text-align: left;
+        padding: 37px 32px;
+        justify-content: space-between;
+        align-items: flex-start;
+        height: 161px;
+    }
+
+    .info-item {
+        flex: 1;
+        padding: 0 32px;
+    }
+
+    .info-item:first-child {
+        padding-left: 0;
+    }
+
+    .info-label {
+        font-size: 12px;
+        margin-bottom: 5px;
+    }
+
+    .info-value {
+        font-size: 26px;
+    }
+
+    .divider {
+        display: block;
+        width: 1px;
+        height: 75px;
+        background-color: rgba(0, 0, 0, 0.15);
+        align-self: center;
+    }
+}
+
+/* Map */
+#map {
+    flex-grow: 1; /* Fill the rest of the height */
+    width: 100%;
+    z-index: 1; /* Behind info card */
+}
+
+.attribution {
+    display: none; /* Hiding attribution for clean layout, or move to bottom if needed */
+}
